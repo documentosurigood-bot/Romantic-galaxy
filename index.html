@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>💖 Para ti - Danna Paola 💖</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html, body {
+            width: 100%;
+            height: 100%;
+            margin: 0;
+            padding: 0;
+            overflow: hidden;
+            background: #000;
+            font-family: 'Arial', sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            min-width: 100vw;
+        }
+
+        .container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at center, #1a0033 0%, #000 100%);
+            background-attachment: fixed;
+            overflow: hidden;
+        }
+
+        /* ESTRELLAS */
+        .stars {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+            top: 0;
+            left: 0;
+        }
+
+        .star {
+            position: absolute;
+            width: 2px;
+            height: 2px;
+            background: white;
+            border-radius: 50%;
+            opacity: 0.8;
+        }
+
+        /* ANILLOS ORBITALES */
+        .orbits {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 100%;
+            height: 100%;
+            z-index: 10;
+            transform: translate(-50%, -50%);
+        }
+
+        .orbit {
+            position: absolute;
+            border: 1px solid rgba(255, 105, 180, 0.2);
+            border-radius: 50%;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+
+        /* PLANETAS */
+        .planets {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            z-index: 20;
+        }
+
+        .planet {
+            position: absolute;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 0 15px currentColor;
+            transition: all 0.3s ease;
+            font-size: 0;
+        }
+
+        .planet:hover {
+            filter: brightness(1.3);
+            box-shadow: 0 0 30px currentColor;
+            transform: translate(-50%, -50%) scale(1.2) !important;
+        }
+
+        /* CORAZÓN CENTRAL - MEJORADO */
+        .center {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 30;
+            text-align: center;
+        }
+
+        .heart-wrapper {
+            position: relative;
+            width: 220px;
+            height: 220px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            filter: drop-shadow(0 0 40px rgba(255, 20, 147, 0.9))
+                    drop-shadow(0 0 80px rgba(255, 105, 180, 0.6));
+        }
+
+        .heart-svg {
+            width: 220px;
+            height: 220px;
+            animation: heartbeat 1.5s ease-in-out infinite;
+            cursor: pointer;
+            filter: drop-shadow(0 0 20px rgba(255, 20, 147, 0.8));
+        }
+
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            25% { transform: scale(1.2); }
+            50% { transform: scale(1); }
+        }
+
+        .heart-svg path {
+            fill: url(#gradientHeart);
+            filter: drop-shadow(0 0 15px rgba(255, 20, 147, 0.8));
+        }
+
+        .name {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: white;
+            font-size: 24px;
+            font-weight: bold;
+            text-shadow: 
+                0 0 10px rgba(255, 105, 180, 0.8),
+                0 0 20px rgba(255, 20, 147, 0.6),
+                0 0 30px rgba(255, 105, 180, 0.4);
+            z-index: 31;
+            line-height: 1.4;
+            text-align: center;
+            letter-spacing: 1px;
+            animation: name-glow 2s ease-in-out infinite;
+        }
+
+        @keyframes name-glow {
+            0%, 100% { 
+                text-shadow: 
+                    0 0 10px rgba(255, 105, 180, 0.8),
+                    0 0 20px rgba(255, 20, 147, 0.6),
+                    0 0 30px rgba(255, 105, 180, 0.4);
+                opacity: 1;
+            }
+            50% { 
+                text-shadow: 
+                    0 0 20px rgba(255, 105, 180, 1),
+                    0 0 40px rgba(255, 20, 147, 0.8),
+                    0 0 60px rgba(255, 105, 180, 0.6);
+                opacity: 1;
+            }
+        }
+
+        /* MENSAJE SUPERIOR */
+        #mensaje {
+            position: fixed;
+            top: 20px;
+            width: 100%;
+            text-align: center;
+            color: white;
+            font-size: 18px;
+            z-index: 40;
+            text-shadow: 0 0 15px rgba(255, 105, 180, 0.6);
+            font-weight: bold;
+        }
+
+        /* INSTRUCCIONES INFERIORES */
+        #controls {
+            position: fixed;
+            bottom: 20px;
+            width: 100%;
+            text-align: center;
+            color: white;
+            font-size: 14px;
+            opacity: 0.9;
+            text-shadow: 0 0 10px rgba(255, 105, 180, 0.4);
+            z-index: 40;
+            font-weight: 500;
+        }
+
+        /* BOTÓN DE MÚSICA */
+        .music-btn {
+            position: fixed;
+            bottom: 80px;
+            right: 20px;
+            background: rgba(255, 105, 180, 0.9);
+            border: 2px solid rgba(255, 105, 180, 1);
+            color: white;
+            padding: 12px 18px;
+            border-radius: 25px;
+            cursor: pointer;
+            z-index: 40;
+            font-size: 13px;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            text-shadow: 0 0 10px rgba(255, 105, 180, 0.6);
+            box-shadow: 0 0 20px rgba(255, 105, 180, 0.5);
+        }
+
+        .music-btn:hover {
+            background: rgba(255, 105, 180, 1);
+            transform: scale(1.1);
+            box-shadow: 0 0 30px rgba(255, 105, 180, 0.8);
+        }
+
+        .music-btn.playing {
+            background: rgba(0, 200, 100, 0.9);
+            border-color: rgba(0, 200, 100, 1);
+            box-shadow: 0 0 20px rgba(0, 200, 100, 0.6);
+        }
+
+        /* TOOLTIP */
+        .tooltip {
+            position: fixed;
+            background: rgba(0, 0, 0, 0.95);
+            color: #ff69b4;
+            padding: 10px 15px;
+            border-radius: 8px;
+            border: 2px solid rgba(255, 105, 180, 0.8);
+            font-size: 13px;
+            pointer-events: none;
+            z-index: 100;
+            display: none;
+            text-shadow: 0 0 10px rgba(255, 105, 180, 0.8);
+            box-shadow: 0 0 15px rgba(255, 105, 180, 0.5);
+            font-weight: 500;
+        }
+
+        /* MENSAJE FINAL */
+        #finalMsg {
+            position: fixed;
+            bottom: 150px;
+            width: 100%;
+            text-align: center;
+            color: white;
+            font-size: 18px;
+            opacity: 0;
+            transition: opacity 2s ease;
+            text-shadow: 
+                0 0 20px rgba(255, 105, 180, 0.8),
+                0 0 40px rgba(255, 20, 147, 0.6);
+            z-index: 35;
+            pointer-events: none;
+            line-height: 1.8;
+            font-weight: 500;
+        }
+
+        #finalMsg.show {
+            opacity: 1;
+        }
+
+        @media (max-width: 768px) {
+            .heart-wrapper {
+                width: 160px;
+                height: 160px;
+            }
+
+            .heart-svg {
+                width: 160px;
+                height: 160px;
+            }
+
+            .name {
+                font-size: 18px;
+            }
+
+            #mensaje {
+                font-size: 15px;
+            }
+
+            #controls {
+                font-size: 12px;
+            }
+
+            #finalMsg {
+                font-size: 15px;
+                bottom: 120px;
+            }
+
+            .music-btn {
+                bottom: 70px;
+                right: 10px;
+                padding: 10px 15px;
+                font-size: 11px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .heart-wrapper {
+                width: 120px;
+                height: 120px;
+            }
+
+            .heart-svg {
+                width: 120px;
+                height: 120px;
+            }
+
+            .name {
+                font-size: 14px;
+            }
+
+            #mensaje {
+                font-size: 13px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="stars" id="starsContainer"></div>
+        <div class="orbits" id="orbitsContainer"></div>
+        <div class="planets" id="planetsContainer"></div>
+        
+        <div class="center">
+            <div class="heart-wrapper" id="heartBtn">
+                <svg class="heart-svg" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                        <linearGradient id="gradientHeart" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" style="stop-color:#ff1a75;stop-opacity:1" />
+                            <stop offset="50%" style="stop-color:#ff69b4;stop-opacity:1" />
+                            <stop offset="100%" style="stop-color:#ff1493;stop-opacity:1" />
+                        </linearGradient>
+                    </defs>
+                    <path d="M50,95 C20,75 5,55 5,40 C5,25 15,15 25,15 C35,15 45,25 50,35 C55,25 65,15 75,15 C85,15 95,25 95,40 C95,55 80,75 50,95 Z" />
+                </svg>
+            </div>
+            <div class="name">
+                ✨ Danna Paola ✨<br>
+                Maganda Juárez
+            </div>
+        </div>
+
+        <button class="music-btn" id="musicBtn">🎵 Activar</button>
+
+        <div id="mensaje">💖 Toca la pantalla para comenzar 💖</div>
+        <div id="controls">💕 Haz clic en los planetas para ver las frases 💕</div>
+        <div id="finalMsg">
+            💖 De todos los universos posibles,<br>
+            yo elegiría encontrarte a ti en cada uno de ellos 💖
+        </div>
+    </div>
+
+    <div class="tooltip" id="tooltip"></div>
+
+    <!-- AUDIO -->
+    <audio id="backgroundMusic" loop preload="auto">
+        <source src="https://files.catbox.moe/a44zew.mp3" type="audio/mpeg">
+    </audio>
+
+    <script>
+        // ========== MÚSICA ==========
+        const musicBtn = document.getElementById('musicBtn');
+        const backgroundMusic = document.getElementById('backgroundMusic');
+        let musicPlaying = false;
+
+        musicBtn.addEventListener('click', () => {
+            if (musicPlaying) {
+                backgroundMusic.pause();
+                musicBtn.classList.remove('playing');
+                musicBtn.textContent = '🎵 Activar';
+                musicPlaying = false;
+            } else {
+                backgroundMusic.play().catch(e => {
+                    console.log('No se pudo reproducir la música:', e);
+                    alert('No se pudo reproducir la música. Intenta hacer clic en el corazón primero.');
+                });
+                musicBtn.classList.add('playing');
+                musicBtn.textContent = '⏸ Pausar';
+                musicPlaying = true;
+            }
+        });
+
+        // ========== CREAR ESTRELLAS ==========
+        const starsContainer = document.getElementById('starsContainer');
+        const starCount = 500;
+
+        for (let i = 0; i < starCount; i++) {
+            const star = document.createElement('div');
+            star.className = 'star';
+            star.style.left = Math.random() * 100 + '%';
+            star.style.top = Math.random() * 100 + '%';
+            star.style.opacity = Math.random() * 0.5 + 0.3;
+            star.style.animation = `twinkle ${2 + Math.random() * 2}s infinite`;
+            star.style.animationDelay = Math.random() * 2 + 's';
+            starsContainer.appendChild(star);
+        }
+
+        // Agregar animación de parpadeo
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes twinkle {
+                0%, 100% { opacity: 0.3; }
+                50% { opacity: 1; }
+            }
+        `;
+        document.head.appendChild(style);
+
+        // ========== CREAR ÓRBITAS ==========
+        const orbitsContainer = document.getElementById('orbitsContainer');
+        const radii = [80, 150, 220, 290, 360, 430, 500, 570];
+
+        radii.forEach((radius, index) => {
+            const orbit = document.createElement('div');
+            orbit.className = 'orbit';
+            orbit.style.width = (radius * 2) + 'px';
+            orbit.style.height = (radius * 2) + 'px';
+            orbit.style.borderColor = `rgba(${255 - index * 20}, ${105}, 180, ${0.15 + index * 0.02})`;
+            orbitsContainer.appendChild(orbit);
+        });
+
+        // ========== CREAR PLANETAS ==========
+        const frases = [
+            "Te amo más cada día ❤️",
+            "Eres mi persona favorita 💕",
+            "Contigo todo es posible ✨",
+            "Mi corazón te pertenece 💗",
+            "Eres mi razón de sonreír 😊",
+            "Te quiero con toda mi alma 💑",
+            "Juntos somos infinito ∞",
+            "Eres mi sueño hecho realidad 🌟"
+        ];
+
+        const colores = [
+            '#ff69b4', '#ff1493', '#ffc0cb', '#ff6ec7',
+            '#ff85a1', '#ff99cc', '#ffb3d9', '#ffe5f0'
+        ];
+
+        const planetsContainer = document.getElementById('planetsContainer');
+        const planetaSize = 40;
+        const planetas = [];
+
+        frases.forEach((frase, index) => {
+            const planeta = document.createElement('div');
+            planeta.className = 'planet';
+            planeta.style.width = planetaSize + 'px';
+            planeta.style.height = planetaSize + 'px';
+            planeta.style.backgroundColor = colores[index];
+            planeta.style.color = colores[index];
+            planeta.dataset.frase = frase;
+            planeta.dataset.index = index;
+            planeta.dataset.radius = radii[index];
+
+            planetsContainer.appendChild(planeta);
+            planetas.push({
+                element: planeta,
+                radius: radii[index],
+                angle: (index / frases.length) * Math.PI * 2,
+                speed: 0.0008
+            });
+        });
+
+        // ========== ANIMACIÓN DE PLANETAS CORREGIDA ==========
+        function animarPlanetas() {
+            // Obtener el centro dinámicamente (IMPORTANTE)
+            const centerX = window.innerWidth / 2;
+            const centerY = window.innerHeight / 2;
+
+            planetas.forEach((p) => {
+                // Incrementar ángulo
+                p.angle += p.speed;
+
+                // Calcular posición basada en ángulo
+                const x = centerX + Math.cos(p.angle) * p.radius;
+                const y = centerY + Math.sin(p.angle) * p.radius;
+
+                p.element.style.left = x + 'px';
+                p.element.style.top = y + 'px';
+                p.element.style.transform = `translate(-50%, -50%)`;
+            });
+
+            requestAnimationFrame(animarPlanetas);
+        }
+
+        animarPlanetas();
+
+        // ========== TOOLTIP AL PASAR ==========
+        const tooltip = document.getElementById('tooltip');
+
+        document.addEventListener('mousemove', (e) => {
+            const element = document.elementFromPoint(e.clientX, e.clientY);
+            
+            if (element && element.classList.contains('planet')) {
+                tooltip.textContent = element.dataset.frase;
+                tooltip.style.display = 'block';
+                tooltip.style.left = (e.clientX + 15) + 'px';
+                tooltip.style.top = (e.clientY + 15) + 'px';
+            } else {
+                tooltip.style.display = 'none';
+            }
+        });
+
+        // ========== INTERACCIÓN ==========
+        let iniciado = false;
+        const heartBtn = document.getElementById('heartBtn');
+        const mensaje = document.getElementById('mensaje');
+        const finalMsg = document.getElementById('finalMsg');
+
+        function iniciar() {
+            if (iniciado) return;
+            iniciado = true;
+
+            mensaje.textContent = '✨ Bienvenida a tu universo romántico ✨';
+            
+            // Intentar reproducir música automáticamente
+            backgroundMusic.play().catch(e => {
+                console.log('Música pausada. Haz clic en el botón para activar.');
+            });
+
+            setTimeout(() => {
+                finalMsg.classList.add('show');
+            }, 8000);
+        }
+
+        document.addEventListener('click', iniciar);
+        heartBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            iniciar();
+        });
+
+        // ========== CLICK EN PLANETAS ==========
+        document.addEventListener('click', (e) => {
+            if (e.target.classList.contains('planet')) {
+                const frase = e.target.dataset.frase;
+                if (frase) {
+                    alert('💖 ' + frase);
+                }
+            }
+        });
+
+        // Touch para móvil
+        document.addEventListener('touchstart', (e) => {
+            const touch = e.touches[0];
+            const element = document.elementFromPoint(touch.clientX, touch.clientY);
+            
+            if (element && element.classList.contains('planet')) {
+                const frase = element.dataset.frase;
+                if (frase) {
+                    alert('💖 ' + frase);
+                }
+            }
+            
+            iniciar();
+        });
+
+        // ========== MANTENER FONDO FIJO ==========
+        window.addEventListener('resize', () => {
+            // El fondo se mantiene fijo con background-attachment: fixed
+        });
+    </script>
+</body>
+</html>
